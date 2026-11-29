@@ -84,4 +84,8 @@ if submit_button:
         
         components.html(html_code, height=600, scrolling=True)
         # st.image("beyond_stars_distance.png")
+        with open('beyond_stars_distance.png', "r", encoding="utf-8") as f:
+            html_code = f.read()
+        
+        components.html(html_code, height=600, scrolling=True)
       
