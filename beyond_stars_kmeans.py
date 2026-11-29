@@ -1,6 +1,7 @@
 import pandas as pd
 from pycaret.clustering import load_model, predict_model
 import streamlit as st
+import streamlit.components.v1 as components
 
 # Set page configurations
 st.set_page_config(page_title="Beyond Stars  Predictor", layout="centered")
