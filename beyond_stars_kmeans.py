@@ -83,12 +83,7 @@ if submit_button:
             html_code = f.read()
         
         components.html(html_code, height=600, scrolling=True)
-
-        # 2. Read and display the HTML in Streamlit
-        with open('beyond_stars_tsne.png', "r", encoding="utf-8") as h:
-            html_code_h = h.read()
-        
-        components.html(html_code_h, height=600, scrolling=True)        
+      
         st.image("beyond_stars_distance.png")
 
       
