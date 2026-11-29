@@ -23,11 +23,11 @@ beyond_stars_sample_train = pd.read_csv("beyond_stars_sample_train.csv")
 # beyond_stars_sample_test = pd.read_csv("beyond_stars_sample_test.csv")
 
 with st.expander("View Sample Train Data. "):
-    st.info("Copy & paste values below to test")
+    st.info("chose rows from below selection box to test model")
     st.dataframe(beyond_stars_sample_train, hide_index=True, use_container_width=True)
 
 # with st.expander("View Sample Unseen Data"):
-    # st.info("Copy & paste values below to test")
+    # st.info("chose values from below selection box")
     # st.dataframe(beyond_stars_sample_test, hide_index=True, use_container_width=True)
 
 # st.write("Fill out the client realted details below to check the Beyond Stars  prediction.")
@@ -76,13 +76,19 @@ if submit_button:
         st.metric(label="Beyond Stars  Result", value=f"Prediction : {prediction_label}")
         # st.metric(label="Risk Status Result", value=f"Class: {prediction_label}")
         # st.metric(label="Prediction Confidence Scores", value=f"Class 0 Score:{prediction_score_0}, Class 1 Score:{prediction_score_1}")
-        st.info("Few useful plots:")
+        st.info("Few useful plots: cluster and tsne are interactive plots.")
         # st.image("beyond_stars_clusters.png")
         # 2. Read and display the HTML in Streamlit
         with open('beyond_stars_clusters.png', "r", encoding="utf-8") as f:
             html_code = f.read()
         
         components.html(html_code, height=600, scrolling=True)
+
+        # 2. Read and display the HTML in Streamlit
+        with open('beyond_stars_tsne.png', "r", encoding="utf-8") as f:
+            html_code = f.read()
+        
+        components.html(html_code, height=600, scrolling=True)        
         st.image("beyond_stars_distance.png")
 
       
