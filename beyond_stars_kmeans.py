@@ -39,20 +39,36 @@ sample_df = beyond_stars_sample_train
 selected_idx = st.selectbox("Select a row to predict:", sample_df.index)
 selected_row = sample_df.loc[selected_idx]
 
-# 3. Dynamically build the form with all columns from that row
-with st.form("prediction_form"):
-    user_inputs = {}
-    
-    for col in sample_df.columns:
-        val = selected_row[col]
-        # Use number_input for numbers, text_input for text/Russian sentences
-        if pd.api.types.is_numeric_dtype(sample_df[col]):
-            user_inputs[col] = st.number_input(col, value=float(val))
-        else:
-            user_inputs[col] = st.text_input(col, value=str(val))    
+left_col, right_col = st.columns([2, 1])
 
-    # Submit button for the form
-    submit_button = st.form_submit_button("Predict")
+with left_col:
+    # 1. Reserve a spot ABOVE the form
+    result_box = st.empty()
+
+with right_col:
+    # 3. Dynamically build the form with all columns from that row
+    with st.form("prediction_form"):
+    
+        # Submit button for the form
+        submit_button = st.form_submit_button("Predict")
+        # st.write("Selected data is ...",dataset_choice,", row is...",selected_idx)
+        st.write("Selected data is ...Train, row is...",selected_idx)
+        
+        user_inputs = {}
+        
+        for col in sample_df.columns:
+            val = selected_row[col]
+            is_null = pd.isna(val)
+            
+            if pd.api.types.is_integer_dtype(sample_df[col]):
+                user_inputs[col] = st.number_input(col, value=None if is_null else int(val), step=1)
+            elif pd.api.types.is_float_dtype(sample_df[col]):
+                user_inputs[col] = st.number_input(col, value=None if is_null else float(val), step=0.01)
+            else:
+                user_inputs[col] = st.text_input(col, value="" if is_null else str(val)) 
+    
+        # # Submit button for the form  #this button moved to top of form.
+        # submit_button = st.form_submit_button("Predict")
 
 # 3. Handle Prediction Logic upon form submission
 if submit_button:
@@ -62,7 +78,8 @@ if submit_button:
     # Convert input dict to DataFrame
     df = pd.DataFrame([user_inputs])
     
-    with st.spinner("Calculating risk..."):
+    # with st.spinner("Calculating risk..."):
+    with result_box.container():        
         # Make the prediction using PyCaret
         predictions = predict_model(model, data=df)  #clustering only
         # predictions = predict_model(model, data=df,round=2,raw_score=True)
