@@ -4,7 +4,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 # Set page configurations
-st.set_page_config(page_title="Beyond Stars  Predictor", layout="centered")
+st.set_page_config(page_title="Beyond Stars  Predictor", layout="wide")
 
 # 1. Load the trained PyCaret model (cached so it only loads once)
 @st.cache_resource
