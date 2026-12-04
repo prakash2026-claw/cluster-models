@@ -70,6 +70,21 @@ with right_col:
         # # Submit button for the form  #this button moved to top of form.
         # submit_button = st.form_submit_button("Predict")
 
+# 3d plot handling start
+# 1. Initialize session state for your HTML plot
+if "html_code" not in st.session_state:
+    st.session_state.html_code = None
+
+if "html_code_h" not in st.session_state:
+    st.session_state.html_code_h = None
+
+# 2. Define the isolated fragment for rendering the HTML
+@st.fragment
+def display_pycaret_plot(html_content):
+    components.html(html_content, height=600, scrolling=True)
+    
+# 3d plot handling end;
+
 # 3. Handle Prediction Logic upon form submission
 if submit_button:
     # Compile the form inputs into a dictionary matching your PyCaret model's features
@@ -97,17 +112,22 @@ if submit_button:
         # st.image("beyond_stars_clusters.png")
         # 2. Read and display the HTML in Streamlit
         with open('beyond_stars_clusters.png', "r", encoding="utf-8") as f:
-            html_code = f.read()
-        
-        components.html(html_code, height=600, scrolling=True)
+            st.session_state.html_code = f.read()
       
         st.image("beyond_stars_distance.png")
 
         # 2. Read and display the HTML in Streamlit
         with open('beyond_stars_tsne.png', "r", encoding="utf-8") as h:
-            html_code_h = h.read()
-        
-        components.html(html_code_h, height=600, scrolling=True)  
+            st.session_state.html_code_h = h.read()
+
+
+# 4. Render the plot outside the button block using the fragment
+if st.session_state.cluster_html is not None:
+    display_pycaret_plot(st.session_state.html_code) 
+
+if st.session_state.cluster_html is not None:
+    display_pycaret_plot(st.session_state.html_code_h)    
+
         
 
       
