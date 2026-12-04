@@ -72,13 +72,14 @@ with right_col:
 
 # 3d plot handling start
 # 1. Initialize session state for your HTML plot
-if "html_code" not in st.session_state:
-    st.session_state.html_code = None
+if "cluster_html " not in st.session_state:
+    st.session_state.cluster_html  = None
 
 if "html_code_h" not in st.session_state:
     st.session_state.html_code_h = None
 
 # 2. Define the isolated fragment for rendering the HTML
+@st.fragment
 def display_pycaret_plot():
     if st.session_state.html_code is not None:
         components.html(st.session_state.html_code, height=600, scrolling=True)
