@@ -122,10 +122,10 @@ if submit_button:
 
 
 # 4. Render the plot outside the button block using the fragment
-if st.session_state.cluster_html is not None:
+if st.session_state.html_code is not None:
     display_pycaret_plot(st.session_state.html_code) 
 
-if st.session_state.cluster_html is not None:
+if st.session_state.html_code_h is not None:
     display_pycaret_plot(st.session_state.html_code_h)    
 
         
