@@ -79,9 +79,10 @@ if "html_code_h" not in st.session_state:
     st.session_state.html_code_h = None
 
 # 2. Define the isolated fragment for rendering the HTML
-@st.fragment
-def display_pycaret_plot(html_content):
-    components.html(html_content, height=600, scrolling=True)
+def display_pycaret_plot(cluster_html):
+    if st.session_state.cluster_html is not None:
+        components.html(st.session_state.cluster_html, height=600, scrolling=True)
+
     
 # 3d plot handling end;
 
@@ -122,8 +123,10 @@ if submit_button:
 
 
 # 4. Render the plot outside the button block using the fragment
-if st.session_state.html_code is not None:
-    display_pycaret_plot(st.session_state.html_code) 
+# if st.session_state.html_code is not None:
+#     display_pycaret_plot(st.session_state.html_code) 
+
+display_pycaret_plot(html_code)
 
 # if st.session_state.html_code_h is not None:
 #     display_pycaret_plot(st.session_state.html_code_h)    
