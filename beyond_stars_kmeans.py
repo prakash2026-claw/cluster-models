@@ -95,22 +95,22 @@ if submit_button:
         # st.metric(label="Risk Status Result", value=f"Class: {prediction_label}")
         # st.metric(label="Prediction Confidence Scores", value=f"Class 0 Score:{prediction_score_0}, Class 1 Score:{prediction_score_1}")
 
-    with result_box1.container():
-        st.info("Few useful plots: cluster and tsne are interactive plots.")
-        # st.image("beyond_stars_clusters.png")
-        # 2. Read and display the HTML in Streamlit
-        with open('beyond_stars_clusters.png', "r", encoding="utf-8") as f:
-            html_code = f.read()
-        
-        components.html(html_code, height=600, scrolling=True)
-      
-        st.image("beyond_stars_distance.png")
+with result_box1.container():
+    st.info("Few useful plots: cluster and tsne are interactive plots.")
+    # st.image("beyond_stars_clusters.png")
+    # 2. Read and display the HTML in Streamlit
+    with open('beyond_stars_clusters.png', "r", encoding="utf-8") as f:
+        html_code = f.read()
+    
+    components.html(html_code, height=600, scrolling=True)
+  
+    st.image("beyond_stars_distance.png")
 
-        # 2. Read and display the HTML in Streamlit
-        with open('beyond_stars_tsne.png', "r", encoding="utf-8") as h:
-            html_code_h = h.read()
-        
-        components.html(html_code_h, height=600, scrolling=True)  
+    # 2. Read and display the HTML in Streamlit
+    with open('beyond_stars_tsne.png', "r", encoding="utf-8") as h:
+        html_code_h = h.read()
+    
+    components.html(html_code_h, height=600, scrolling=True)  
         
 
       
