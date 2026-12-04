@@ -125,8 +125,8 @@ if submit_button:
 if st.session_state.html_code is not None:
     display_pycaret_plot(st.session_state.html_code) 
 
-if st.session_state.html_code_h is not None:
-    display_pycaret_plot(st.session_state.html_code_h)    
+# if st.session_state.html_code_h is not None:
+#     display_pycaret_plot(st.session_state.html_code_h)    
 
         
 
