@@ -44,6 +44,7 @@ left_col, right_col = st.columns([2, 1])
 with left_col:
     # 1. Reserve a spot ABOVE the form
     result_box = st.empty()
+    result_box1 = st.empty()
 
 with right_col:
     # 3. Dynamically build the form with all columns from that row
@@ -70,23 +71,6 @@ with right_col:
         # # Submit button for the form  #this button moved to top of form.
         # submit_button = st.form_submit_button("Predict")
 
-# 3d plot handling start
-# 1. Initialize session state for your HTML plot
-if "html_code " not in st.session_state:
-    st.session_state.html_code  = None
-
-if "html_code_h" not in st.session_state:
-    st.session_state.html_code_h = None
-
-# 2. Define the isolated fragment for rendering the HTML
-@st.fragment
-def display_pycaret_plot():
-    if st.session_state.html_code is not None:
-        components.html(st.session_state.html_code, height=600, scrolling=True)
-
-    
-# 3d plot handling end;
-
 # 3. Handle Prediction Logic upon form submission
 if submit_button:
     # Compile the form inputs into a dictionary matching your PyCaret model's features
@@ -110,28 +94,23 @@ if submit_button:
         st.metric(label="Beyond Stars  Result", value=f"Prediction : {prediction_label}")
         # st.metric(label="Risk Status Result", value=f"Class: {prediction_label}")
         # st.metric(label="Prediction Confidence Scores", value=f"Class 0 Score:{prediction_score_0}, Class 1 Score:{prediction_score_1}")
+
+    with result_box1.container():
         st.info("Few useful plots: cluster and tsne are interactive plots.")
         # st.image("beyond_stars_clusters.png")
         # 2. Read and display the HTML in Streamlit
         with open('beyond_stars_clusters.png', "r", encoding="utf-8") as f:
-            st.session_state.html_code = f.read()
+            html_code = f.read()
+        
+        components.html(html_code, height=600, scrolling=True)
       
         st.image("beyond_stars_distance.png")
 
         # 2. Read and display the HTML in Streamlit
         with open('beyond_stars_tsne.png', "r", encoding="utf-8") as h:
-            st.session_state.html_code_h = h.read()
-
-
-# 4. Render the plot outside the button block using the fragment
-# if st.session_state.html_code is not None:
-#     display_pycaret_plot(st.session_state.html_code) 
-
-display_pycaret_plot()
-
-# if st.session_state.html_code_h is not None:
-#     display_pycaret_plot(st.session_state.html_code_h)    
-
+            html_code_h = h.read()
+        
+        components.html(html_code_h, height=600, scrolling=True)  
         
 
       
